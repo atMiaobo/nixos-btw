@@ -429,8 +429,7 @@
 
     "_netdev"
     "nofail"
-    "x-systemd.automount"
-    "x-systemd.idle-timeout=300"
+    "noauto"
     "x-systemd.mount-timeout=10s"
 
     #extra optimizations:
