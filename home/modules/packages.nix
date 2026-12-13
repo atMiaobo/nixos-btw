@@ -5,5 +5,7 @@
     tree
     unzip
     qbittorrent
+    jq
+    util-linux
   ];
 }

@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROFILE="nix-hotspot"
+
+is_active() {
+    nmcli -t -f NAME connection show --active |
+        grep -Fxq "$PROFILE"
+}
+
+enable() {
+    if ! is_active; then
+        nmcli connection up "$PROFILE"
+    fi
+}
+
+disable() {
+    if is_active; then
+        nmcli connection down "$PROFILE"
+    fi
+}
+
+case "${1:-status}" in
+    true|on|enable)
+        enable
+        ;;
+    false|off|disable)
+        disable
+        ;;
+    toggle)
+        if is_active; then
+            disable
+        else
+            enable
+        fi
+        ;;
+    status)
+        ;;
+    qr)
+        if is_active; then
+            nmcli device wifi show-password
+            exit 0
+        else
+            echo "Hotspot is not active"
+            exit 1
+        fi
+        ;;
+    *)
+        echo "Usage: nix-hotspot [true|false|toggle|status|qr]"
+        exit 1
+        ;;
+esac
+
+if is_active; then
+    printf '\033[1;32m● HOTSPOT ACTIVE\033[0m\n'
+    echo "  SSID: NIX-LAN"
+    echo "  Host: 10.42.0.1"
+else
+    printf '\033[1;34m● HOTSPOT INACTIVE\033[0m\n'
+fi

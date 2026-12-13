@@ -121,12 +121,12 @@
   #Bluetooth
   hardware.bluetooth = {
   enable = true;
-  powerOnBoot = true;
+  powerOnBoot = false;
   };
 
   #Virutalization
   virtualisation.libvirtd = {
-  enable = true;
+  enable = false;
 
   qemu = {
     # Smaller QEMU build specialized for your host architecture.
@@ -305,9 +305,16 @@
   unzip
 
   #Networking:
-  proton-vpn-cli
+  #proton-vpn-cli
   wireguard-tools
+  
 
+  #other tools
+  cifs-utils
+  zip
+  unzip
+
+  
   #software
   obsidian
   firefox
@@ -317,6 +324,8 @@
   inputs.spotatui.packages.${pkgs.stdenv.hostPlatform.system}.default
   easyeffects
   yacreader
+  musescore
+  bitwig-studio
 
   python3
 
@@ -339,7 +348,8 @@
   programs.dconf.enable = true;
 
 
-
+  # GPU-accelerated screen recording
+  programs.gpu-screen-recorder.enable = true;
 
 
   hardware.uinput.enable = true; #For remote control
@@ -373,7 +383,7 @@
 
 
   services.jellyfin = {
-    enable = true;
+    enable = false;
   };
 
 
@@ -401,7 +411,33 @@
   "image/tiff" = [ "swayimg.desktop" ];
   };
 
+  
 
+  # I dont even know what to call these anymore its a complete mess here
+  # but OTHER TOOLS AND CONFIG
+  fileSystems."/home/mihao/mnt/hddrive" = {
+  device = "//192.168.8.1/THEHHD";
+  fsType = "cifs";
+
+  options = [
+    "credentials=/etc/samba/hdd-credentials"
+
+    "uid=1000"
+    "gid=100"
+    "vers=3.0"
+    "rw"
+
+    "_netdev"
+    "nofail"
+    "x-systemd.automount"
+    "x-systemd.idle-timeout=300"
+    "x-systemd.mount-timeout=10s"
+
+    #extra optimizations:
+    "cache=strict"
+    "actimeo=60"
+  ];
+};
 
   #The nice line at the end of the file
   system.stateVersion = "26.05";

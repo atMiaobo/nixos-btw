@@ -101,7 +101,13 @@ hl.bind(mod .. " + SHIFT + l", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("code:72", hl.dsp.exec_cmd("/home/mihao/.local/bin/mihao-screenshot-area"))
 hl.bind("code:75", hl.dsp.exec_cmd("/home/mihao/.local/bin/mihao-screenshot-full"))
 
-hl.bind("F10", hl.dsp.exec_cmd("hyprpicker -a"))
+-- Color picker
+hl.bind("F4", hl.dsp.exec_cmd("hyprpicker -a"))
+
+
+-- Screen recordiing
+hl.bind("F10", hl.dsp.exec_cmd("/home/mihao/.local/bin/screen-record"))
+
 
 -- Custom apps binds
 hl.bind(mod .. " + Z", hl.dsp.exec_cmd("/home/mihao/.local/bin/dashboard"))
@@ -155,7 +161,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 5, --7
+        rounding = 0, --7,5,0
 
         active_opacity = 0.95,
         inactive_opacity = 0.85,

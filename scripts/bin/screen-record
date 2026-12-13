@@ -1,0 +1,85 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+DIR="/home/mihao/Videos/screen_recordings"
+UNIT="screen-recording"
+STATE="$XDG_RUNTIME_DIR/screen-recording.path"
+
+mkdir -p "$DIR"
+
+exec 9>"$XDG_RUNTIME_DIR/screen-recording.lock"
+flock -n 9 || exit 0
+
+notify() {
+    dunstify -a "Screen Recorder" \
+        -h string:x-dunst-stack-tag:screen-recording "$@"
+}
+
+# Stop recording
+if systemctl --user is-active --quiet "$UNIT.service"; then
+    FILE="$(cat "$STATE" 2>/dev/null || true)"
+
+    if systemctl --user stop "$UNIT.service" &&
+        [[ -n "$FILE" && -s "$FILE" ]]; then
+        notify -i dialog-information -t 5000 \
+            "Recording saved" \
+            "$(basename "$FILE")"$'\n'"$DIR"
+    else
+        notify -u critical "Recording error" \
+            "Check the recording file and journal."
+    fi
+
+    rm -f "$STATE"
+    exit 0
+fi
+
+# Detect focused monitor
+MONITOR="$(hyprctl -j monitors | jq -er \
+    '.[] | select(.focused == true) | .name')"
+
+RESOLUTION="$(hyprctl -j monitors | jq -r \
+    '.[] | select(.focused == true) |
+    "\(.width) × \(.height)"')"
+
+FILE="$DIR/Recording_$(date +'%Y-%m-%d_%H-%M-%S').mp4"
+
+printf '%s\n' "$FILE" > "$STATE"
+
+# Start recording
+if systemd-run --user --quiet --collect \
+    --unit="$UNIT" \
+    --property=Type=exec \
+    --property=KillSignal=SIGINT \
+    --property=KillMode=mixed \
+    --property=TimeoutStopSec=30s \
+    --setenv="PATH=$PATH" \
+    --setenv="WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-}" \
+    --setenv="DISPLAY=${DISPLAY:-}" \
+    "$(command -v gpu-screen-recorder)" \
+    -w "$MONITOR" \
+    -f 60 \
+    -fm cfr \
+    -a default_output \
+    -ac aac \
+    -k h264 \
+    -q very_high \
+    -encoder gpu \
+    -c mp4 \
+    -o "$FILE"; then
+
+    sleep 1
+
+    if systemctl --user is-active --quiet "$UNIT.service"; then
+        notify -i media-record -t 2500 \
+            "Recording started" \
+            "$RESOLUTION · 60 FPS · System audio"
+        exit 0
+    fi
+fi
+
+rm -f "$STATE"
+notify -u critical "Recording failed" \
+    "Check journalctl for details."
+

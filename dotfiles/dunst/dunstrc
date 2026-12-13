@@ -10,7 +10,7 @@
     origin = top-right
     offset = (18, 18)
 
-    notification_limit = 4
+    notification_limit = 7
     layer = overlay
 
     # Friend-style muted terminal look
@@ -29,7 +29,7 @@
     gap_size = 6
     separator_color = frame
 
-    corner_radius = 4
+    corner_radius = 0
     corners = all
 
     font = 0xProto Nerd Font 11
@@ -58,7 +58,7 @@
     max_icon_size = 48
     # Sharp square corners, no rounding
     icon_corner_radius = 0
-    icon_corners = none
+    icon_corners = all
 
 
     # Thin horizontal bar
@@ -67,7 +67,7 @@
     progress_bar_frame_width = 0
     progress_bar_min_width = 180
     progress_bar_max_width = 330
-    progress_bar_corner_radius = 999
+    progress_bar_corner_radius = 0
     progress_bar_corners = all
 
     mouse_left_click = close_current

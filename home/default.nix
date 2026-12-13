@@ -14,6 +14,8 @@
     ./modules/ollama.nix
     ./modules/zen.nix
     ./modules/yazi.nix
+    ./modules/rmpc.nix
+    ./modules/protonvpn.nix
   ];
 
   home.username = "mihao";
