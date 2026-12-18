@@ -16,7 +16,7 @@
     };
 
     # Local source is snapshotted/locked at update time; no runtime checkout dependency.
-    prodayer.url = "path:/home/mihao/Projects/prodayer";
+    prodayer.url = "path:/home/mihao/Projects/ARCHIVE/prodayer";
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
 

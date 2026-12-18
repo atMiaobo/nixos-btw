@@ -126,7 +126,7 @@
 
   #Virutalization
   virtualisation.libvirtd = {
-  enable = false;
+  enable = true;
 
   qemu = {
     # Smaller QEMU build specialized for your host architecture.
