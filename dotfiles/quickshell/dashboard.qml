@@ -429,7 +429,7 @@ Scope {
         color: root.dashboardBg
         border.color: root.borderColor
         border.width: 1
-        radius: 5
+        radius: 0 //5
 
         ColumnLayout {
           id: content

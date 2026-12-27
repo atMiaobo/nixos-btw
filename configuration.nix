@@ -23,6 +23,19 @@
   nix.settings.experimental-features = [ "nix-command" "flakes"];
   nixpkgs.config.allowUnfree = true;
 
+  #More bullshit to make ollama cache instead of rebuild every bloody time
+  nix.settings = {
+  substituters = [
+    "https://cache.nixos.org/"
+    "https://cache.nixos-cuda.org"
+  ];
+
+  trusted-public-keys = [
+    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+  ];
+};
+
   #Bullshit tools to make node/npm behave
   programs.nix-ld = {
   enable = true;
@@ -50,7 +63,18 @@
     package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.tailscale;
   };
 
-
+  #SSD
+  fileSystems."/mnt/shared" = {
+  device = "/dev/disk/by-uuid/26049D5D66D0836B";
+  fsType = "ntfs3";
+  options = [
+    "rw"
+    "uid=1000"
+    "gid=100"
+    "windows_names"
+    "nofail"
+  ];
+};
 
   #Basic configuration
   time.timeZone = "Asia/Taipei";
@@ -140,6 +164,11 @@
 
   };
 
+  systemd.services.virtchd = {
+  enable = false;
+  path = pkgs.lib.mkForce [];
+};
+
   programs.virt-manager.enable = true;
 
   # Enables convenient USB redirection into VMs.
@@ -155,7 +184,7 @@
   users.users.mihao = {
   isNormalUser = true;
   description = "Michal";
-  extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm" "uinput" "input"];
+  extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm" "uinput" "input" "dialout"];
   #"uinput" "input" for remote control
   };
 
@@ -326,6 +355,7 @@
   yacreader
   musescore
   bitwig-studio
+  inputs.nixpkgs-pinta.legacyPackages.${pkgs.stdenv.hostPlatform.system}.pinta
 
   python3
 

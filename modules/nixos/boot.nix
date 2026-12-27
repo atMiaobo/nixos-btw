@@ -28,7 +28,7 @@
     size = 32 * 1024;
   }];
 
-  boot.resumeDevice = "/dev/nvme0n1p7";
+  boot.resumeDevice = "/dev/disk/by-uuid/2c71e94c-c74c-45cd-bf06-cbf58f40d186";
 
 
 
